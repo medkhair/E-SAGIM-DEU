@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { users, filieres } from "../../services/data";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 
 function ProfsManagement() {
   // Filtrer les profs depuis users

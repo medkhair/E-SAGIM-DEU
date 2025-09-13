@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 import { quizzs, modules, studentsResults } from "../../services/data"; // Ajoute studentsResults dans ton data.js si besoin
 import React, { useState } from "react";
 

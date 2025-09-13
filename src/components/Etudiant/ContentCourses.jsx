@@ -1,5 +1,5 @@
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 import { cours } from "../../services/data";
 
 function ContentCourses({ moduleId }) {

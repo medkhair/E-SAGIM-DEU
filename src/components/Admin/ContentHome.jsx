@@ -3,7 +3,7 @@ import Greeting from "./Greeting";
 import NextCourses from "./NextCourses";
 import LastQuizzes from "./LastQuizzes";
 import Announcement from "./Announcement";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 
 
 function Content() {

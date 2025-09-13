@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { calendrier as calendrierData, calendrier2, filieres } from "../../services/data";
 import { modules } from "../../services/data";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 
 function getModuleName(modules, moduleId) {
   const module = modules.find((m) => m.id === moduleId);

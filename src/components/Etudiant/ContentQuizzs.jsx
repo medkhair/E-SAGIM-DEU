@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 import { quizzs } from "../../services/data";
 
 function ContentQuizzs({ moduleId }) {

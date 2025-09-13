@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { users } from "../../services/data";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 import { filieres } from "../../services/data";
 
 function StudentsManagement() {

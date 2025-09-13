@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { modules as modulesData } from "../../services/data";
 import { filieres } from "../../services/data";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 
 function Modules() {
   const [modules] = useState(modulesData);

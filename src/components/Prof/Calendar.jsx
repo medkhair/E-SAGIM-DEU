@@ -1,6 +1,6 @@
 import React from "react";
 import NavBar from "../../layouts/NavBar";
-import Footer from "../../layouts/footer";
+import Footer from "../../layouts/Footer";
 
 // Récupère le nom du module par son id
 function getModuleName(modules, moduleId) {
