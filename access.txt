@@ -3,7 +3,7 @@ Etudiant:
 	mot de passe : motdepasse123
 
 Prof : 
-	codeAppogee : E12345678
+	codeAppogee : P12345678
 	mot de passe : motdepasse123
 
 Admin : 
