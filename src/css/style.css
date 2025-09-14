@@ -275,3 +275,50 @@
     background: var(--dark);
     border-color: var(--primary);
 }
+
+
+
+.profiles-switcher {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 16px;
+}
+
+.profiles-segment {
+  display: inline-flex;
+  background: var(--light, #F3F6F9);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.profiles-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--dark, #191C24);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.profiles-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.profiles-btn.active {
+  background: var(--primary, #009CFF);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 156, 255, 0.35);
+}
+
+@media (max-width: 480px) {
+  .profiles-btn {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+}

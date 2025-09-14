@@ -1,0 +1,11 @@
+Etudiant:
+	codeAppogee : E12345678
+	mot de passe : motdepasse123
+
+Prof : 
+	codeAppogee : E12345678
+	mot de passe : motdepasse123
+
+Admin : 
+	codeAppogee : A12345678
+	mot de passe : motdepasse123

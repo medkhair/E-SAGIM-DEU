@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import LoginComponent from "../../components/Admin/LoginComponent";
 import { useNavigate } from "react-router-dom";
+import Profiles from "../../layouts/Profiles";
 
 function Login() {
   const navigate = useNavigate();
@@ -16,6 +17,7 @@ function Login() {
 
   return (
     <div>
+      <Profiles />
       <LoginComponent onLogin={handleLogin} />
     </div>
   );
