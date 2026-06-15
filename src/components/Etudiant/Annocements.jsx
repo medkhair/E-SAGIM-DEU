@@ -4,13 +4,13 @@ import Footer from "../../layouts/Footer";
 import { users } from "../../services/data";
 
 function Annocements({ annoncements }) {
-  // Associer chaque annoncement à son auteur complet
+  // Jedem Ankündigungseintrag den vollständigen Autor zuordnen
   const getAuthor = (authorId) => {
     const entry = users.find((u) => u.id === authorId);
     return entry ? entry.user : null;
   };
 
-  // Trier les annoncements du plus récent au plus ancien
+  // Ankündigungen vom neuesten zum ältesten sortieren
   const sorted = [...annoncements]
     .map((a) => ({
       ...a,
@@ -22,7 +22,7 @@ function Annocements({ annoncements }) {
     <div className="content">
       <NavBar />
       <div className="container mt-5">
-        <h3 className="mb-4 text-center">Annoncements</h3>
+        <h3 className="mb-4 text-center">Ankündigungen</h3>
         <div className="row justify-content-center">
           <div className="col-md-8">
             {sorted.map((a) => (
@@ -36,11 +36,11 @@ function Annocements({ annoncements }) {
                             ? "Admin"
                             : a.authorObj.role === "prof"
                             ? "Prof"
-                            : "Étudiant"
+                             : "Student"
                           ) +
                           " : " +
                           (a.authorObj.nom || a.authorObj.name)
-                        : "Auteur inconnu"}
+                        : "Autor unbekannt"}
                     </small>
                     <small className="text-muted">{a.date}</small>
                   </div>
@@ -49,7 +49,7 @@ function Annocements({ annoncements }) {
             ))}
             {sorted.length === 0 && (
               <div className="alert alert-info text-center">
-                Aucun annoncement pour le moment.
+                Derzeit keine Ankündigungen.
               </div>
             )}
           </div>

@@ -2,7 +2,7 @@ import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const ROLES = [
-  { key: "etudiant", label: "Etudiant", path: "/etudiant/login" },
+  { key: "etudiant", label: "Student", path: "/etudiant/login" },
   { key: "prof", label: "Prof", path: "/prof/login" },
   { key: "admin", label: "Admin", path: "/admin/login" },
 ];
@@ -29,7 +29,7 @@ export default function Profiles() {
   };
 
   return (
-    <div className="profiles-switcher" aria-label="Choisir le profil de connexion">
+    <div className="profiles-switcher" aria-label="Anmeldeprofil wählen">
       <div className="profiles-segment">
         {ROLES.map((r) => (
           <button

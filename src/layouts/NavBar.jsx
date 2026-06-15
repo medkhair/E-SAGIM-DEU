@@ -11,7 +11,7 @@ function NavBar() {
   });
 
   useEffect(() => {
-    // Récupérer l'utilisateur du localStorage
+    // Benutzer aus localStorage abrufen
     const stored = localStorage.getItem("user");
     if (stored) {
       try {
@@ -70,7 +70,7 @@ function NavBar() {
           <i className="fa fa-bars"></i>
         </a>
         <form className="d-none d-md-flex ms-4">
-          <input className="form-control border-0" type="search" placeholder="Search"></input>
+          <input className="form-control border-0" type="search" placeholder="Suchen"></input>
         </form>
         <div className="navbar-nav align-items-center ms-auto">
           <div className="nav-item dropdown">
@@ -86,8 +86,8 @@ function NavBar() {
               </span>
             </a>
             <div className="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
-              <Link to="/etudiant/profile" className="dropdown-item">My Profile</Link>
-              <a href="#" className="dropdown-item logout-link">Log Out</a>
+              <Link to="/etudiant/profile" className="dropdown-item">Mein Profil</Link>
+              <a href="#" className="dropdown-item logout-link">Abmelden</a>
             </div>
           </div>
         </div>

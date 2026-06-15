@@ -51,11 +51,11 @@ function Quizz({ quizzId }) {
     <div className="content">
         <NavBar />
         <div className="container mt-5">
-        <h3 className="mb-4 text-center">{quizz.title}</h3>
+          <h3 className="mb-4 text-center">{quizz.title}</h3>
         {!finished ? (
             <div className="card p-4">
             <h5>
-                Question {current + 1} / {quizz.questions.length}
+              Frage {current + 1} / {quizz.questions.length}
             </h5>
             <p className="mt-3">{question.question}</p>
             <div className="list-group">
@@ -75,14 +75,14 @@ function Quizz({ quizzId }) {
                 onClick={handleNext}
                 disabled={selected === null}
             >
-                {current + 1 === quizz.questions.length ? "Terminer" : "Suivant"}
+                {current + 1 === quizz.questions.length ? "Beenden" : "Weiter"}
             </button>
             </div>
         ) : (
             <div className="card p-4 text-center">
-            <h4>Votre score : {score} / {quizz.questions.length}</h4>
+            <h4>Ihre Punktzahl: {score} / {quizz.questions.length}</h4>
             <button className="btn btn-secondary mt-3" onClick={handleRestart}>
-                Recommencer le quizz
+              Quiz neu starten
             </button>
             </div>
         )}

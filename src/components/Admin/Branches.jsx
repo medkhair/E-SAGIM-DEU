@@ -12,32 +12,32 @@ function Branches() {
     name: ""
   });
 
-  // Gestion du changement pour la modification
+  // Änderungsverwaltung für die Bearbeitung
   const handleEditChange = (e) => {
     setEditData({ ...editData, [e.target.name]: e.target.value });
   };
 
-  // Gestion du changement pour l'ajout
+  // Änderungsverwaltung für das Hinzufügen
   const handleAddChange = (e) => {
     setAddData({ ...addData, [e.target.name]: e.target.value });
   };
 
-  // Pas de validation, juste fermeture du mode édition
+  // Keine Validierung, nur Beenden des Bearbeitungsmodus
   const handleEditSave = () => {
     setEditIdx(null);
     setEditData({});
   };
 
-  // Pas de suppression
+  // Keine Löschfunktion
   const handleDelete = (idx) => {};
 
-  // Editer une filière
+  // Studiengang bearbeiten
   const handleEdit = (idx) => {
     setEditIdx(idx);
     setEditData(filieres[idx]);
   };
 
-  // Ajouter une filière (pas d'ajout, juste fermeture du modal)
+  // Studiengang hinzufügen (keine Speicherung, nur Modal schließen)
   const handleAddFiliere = (e) => {
     e.preventDefault();
     setAddData({ name: "" });
@@ -49,16 +49,16 @@ function Branches() {
       <NavBar />
       <div className="container mt-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h3 className="mb-0">Gestion des filières</h3>
+          <h3 className="mb-0">Studiengangverwaltung</h3>
           <button className="btn btn-success" onClick={() => setShowAdd(true)}>
-            <i className="fa fa-plus"></i> Ajouter filière
+            <i className="fa fa-plus"></i> Studiengang hinzufügen
           </button>
         </div>
         <div className="table-responsive">
           <table className="table table-bordered align-middle">
             <thead className="table-light">
               <tr>
-                <th>Nom de la filière</th>
+                <th>Name des Studiengangs</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -98,13 +98,13 @@ function Branches() {
                       <button
                         className="btn btn-warning btn-sm me-2"
                         onClick={() => handleEdit(idx)}
-                        title="Modifier"
+                        title="Bearbeiten"
                       >
                         <i className="fa fa-edit"></i>
                       </button>
                       <button
                         className="btn btn-danger btn-sm"
-                        title="Supprimer"
+                        title="Löschen"
                         // onClick={() => handleDelete(idx)} // Pas d'effet
                       >
                         <i className="fa fa-trash"></i>
@@ -115,8 +115,8 @@ function Branches() {
               )}
               {filieres.length === 0 && (
                 <tr>
-                  <td colSpan={2} className="text-center text-muted">
-                    Aucune filière trouvée.
+                    <td colSpan={2} className="text-center text-muted">
+                    Kein Studiengang gefunden.
                   </td>
                 </tr>
               )}
@@ -140,7 +140,7 @@ function Branches() {
             >
               <form onSubmit={handleAddFiliere}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Ajouter une filière</h5>
+                  <h5 className="modal-title">Studiengang hinzufügen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -149,7 +149,7 @@ function Branches() {
                 </div>
                 <div className="modal-body">
                   <div className="mb-2">
-                    <label className="form-label">Nom de la filière</label>
+                    <label className="form-label">Name des Studiengangs</label>
                     <input
                       type="text"
                       className="form-control"
@@ -166,10 +166,10 @@ function Branches() {
                     className="btn btn-secondary"
                     onClick={() => setShowAdd(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Ajouter
+                    Hinzufügen
                   </button>
                 </div>
               </form>

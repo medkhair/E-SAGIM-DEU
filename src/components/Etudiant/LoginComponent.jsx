@@ -15,16 +15,16 @@ function LoginComponent({ onLogin }) {
       setError("");
       if (onLogin) onLogin(etudiant);
     } else {
-      setError("Code Apogée ou mot de passe incorrect.");
+      setError("Apogée-Code oder Passwort falsch.");
     }
   };
 
   return (
     <div className="container d-flex align-items-center justify-content-center" style={{ minHeight: "100vh" }}>
       <form className="card p-4" style={{ minWidth: 350 }} onSubmit={handleSubmit}>
-        <h3 className="mb-4 text-center">Connexion Étudiant</h3>
+        <h3 className="mb-4 text-center">Studentenanmeldung</h3>
         <div className="mb-3">
-          <label className="form-label">Code Apogée</label>
+          <label className="form-label">Apogée-Code</label>
           <input
             type="text"
             className="form-control"
@@ -35,7 +35,7 @@ function LoginComponent({ onLogin }) {
           />
         </div>
         <div className="mb-3">
-          <label className="form-label">Mot de passe</label>
+          <label className="form-label">Passwort</label>
           <input
             type="password"
             className="form-control"
@@ -46,7 +46,7 @@ function LoginComponent({ onLogin }) {
         </div>
         {error && <div className="alert alert-danger text-center">{error}</div>}
         <button type="submit" className="btn btn-primary w-100">
-          Se connecter
+          Anmelden
         </button>
       </form>
     </div>

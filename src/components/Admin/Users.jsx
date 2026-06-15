@@ -10,18 +10,18 @@ function Users() {
     <div className="content">
       <NavBar />
       <div className="container mt-5">
-        <h3 className="mb-4 text-center">Gestion des utilisateurs</h3>
+        <h3 className="mb-4 text-center">Benutzerverwaltung</h3>
         <div className="row justify-content-center">
           <div className="col-md-5 mb-4">
             <div className="card h-100 text-center">
               <div className="card-body d-flex flex-column justify-content-center align-items-center">
                 <i className="fa fa-users fa-3x mb-3 text-primary"></i>
-                <h5 className="card-title mb-3">Gérer les étudiants</h5>
+                <h5 className="card-title mb-3">Studenten verwalten</h5>
                 <button
                   className="btn btn-primary"
                   onClick={() => navigate("/admin/etudiants")}
                 >
-                  Gérer étudiants
+                  Studenten verwalten
                 </button>
               </div>
             </div>
@@ -30,12 +30,12 @@ function Users() {
             <div className="card h-100 text-center">
               <div className="card-body d-flex flex-column justify-content-center align-items-center">
                 <i className="fa fa-chalkboard-teacher fa-3x mb-3 text-success"></i>
-                <h5 className="card-title mb-3">Gérer les professeurs</h5>
+                <h5 className="card-title mb-3">Professoren verwalten</h5>
                 <button
                   className="btn btn-success"
                   onClick={() => navigate("/admin/profs")}
                 >
-                  Gérer profs
+                  Professoren verwalten
                 </button>
               </div>
             </div>

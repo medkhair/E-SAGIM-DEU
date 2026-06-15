@@ -1,22 +1,22 @@
 // Modules
 export const modules = [
-  { id: 1, name: "Algorithmique", filiereId: [1,2] },
-  { id: 2, name: "Francais", filiereId: [1,2] },
-  { id: 3, name: "Archithecture", filiereId: [3,4] },
-  { id: 4, name: "Anglais", filiereId: [3,4] }
+  { id: 1, name: "Algorithmik", filiereId: [1,2] },
+  { id: 2, name: "Französisch", filiereId: [1,2] },
+  { id: 3, name: "Architektur", filiereId: [3,4] },
+  { id: 4, name: "Englisch", filiereId: [3,4] }
 ];
 
 // Cours (each course links to a module by moduleId)
 export const cours = [
-  { id: 1, moduleId: 1, title: "Chapitre 1: Introduction à l'algorithmique" },
-  { id: 2, moduleId: 1, title: "Chapitre 2: Variables et Types" },
-  { id: 3, moduleId: 1, title: "Chapitre 3: Structures de contrôle" },
+  { id: 1, moduleId: 1, title: "Kapitel 1: Einführung in die Algorithmik" },
+  { id: 2, moduleId: 1, title: "Kapitel 2: Variablen und Typen" },
+  { id: 3, moduleId: 1, title: "Kapitel 3: Kontrollstrukturen" },
 
-  { id: 4, moduleId: 2, title: "Chapitre 1: Grammaire de base" },
-  { id: 5, moduleId: 2, title: "Chapitre 2: Conjugaison" },
+  { id: 4, moduleId: 2, title: "Kapitel 1: Grundlegende Grammatik" },
+  { id: 5, moduleId: 2, title: "Kapitel 2: Konjugation" },
 
-  { id: 6, moduleId: 3, title: "Chapitre 1: Introduction à l'architecture" },
-  { id: 7, moduleId: 3, title: "Chapitre 2: Composants matériels" }
+  { id: 6, moduleId: 3, title: "Kapitel 1: Einführung in die Architektur" },
+  { id: 7, moduleId: 3, title: "Kapitel 2: Hardwarekomponenten" }
 ];
 
 // Quizzs (each quizz links to a module by moduleId)
@@ -24,20 +24,20 @@ export const quizzs = [
   {
     id: 1,
     moduleId: 1,
-    title: "Quizz Algorithmique - Chapitre 1",
+    title: "Quiz Algorithmik - Kapitel 1",
     questions: [
       {
-        question: "Qu'est-ce qu'un algorithme ?",
+        question: "Was ist ein Algorithmus?",
         choices: [
-          "Un langage de programmation",
-          "Une suite d'instructions pour résoudre un problème",
-          "Un ordinateur",
-          "Un type de variable"
+          "Eine Programmiersprache",
+          "Eine Abfolge von Anweisungen zur Lösung eines Problems",
+          "Ein Computer",
+          "Ein Variablentyp"
         ],
         answer: 1
       },
       {
-        question: "Quel symbole utilise-t-on pour l'affectation en pseudo-code ?",
+        question: "Welches Symbol verwendet man für die Zuweisung in Pseudocode?",
         choices: [
           "=",
           "<-",
@@ -51,25 +51,25 @@ export const quizzs = [
   {
     id: 2,
     moduleId: 2,
-    title: "Quizz Francais - Chapitre 1",
+    title: "Quiz Französisch - Kapitel 1",
     questions: [
       {
-        question: "Quel est le sujet dans la phrase : 'Le chat dort' ?",
+        question: "Was ist das Subjekt im Satz: 'Die Katze schläft'?",
         choices: [
-          "chat",
-          "dort",
-          "Le chat",
-          "Le"
+          "Katze",
+          "schläft",
+          "Die Katze",
+          "Die"
         ],
         answer: 2
       },
       {
-        question: "Quel est le verbe dans la phrase : 'Marie lit un livre' ?",
+        question: "Was ist das Verb im Satz: 'Marie liest ein Buch'?",
         choices: [
           "Marie",
-          "lit",
-          "un livre",
-          "livre"
+          "liest",
+          "ein Buch",
+          "Buch"
         ],
         answer: 1
       }
@@ -78,25 +78,25 @@ export const quizzs = [
   {
     id: 3,
     moduleId: 3,
-    title: "Quizz Archithecture - Chapitre 1",
+    title: "Quiz Architektur - Kapitel 1",
     questions: [
       {
-        question: "Qu'est-ce qu'un processeur ?",
+        question: "Was ist ein Prozessor?",
         choices: [
-          "Un périphérique d'entrée",
-          "Le cerveau de l'ordinateur",
-          "Un logiciel",
-          "Une mémoire"
+          "Ein Eingabegerät",
+          "Das Gehirn des Computers",
+          "Eine Software",
+          "Ein Speicher"
         ],
         answer: 1
       },
       {
-        question: "Quel composant stocke les données temporairement ?",
+        question: "Welche Komponente speichert Daten temporär?",
         choices: [
-          "Disque dur",
+          "Festplatte",
           "RAM",
-          "Carte graphique",
-          "Processeur"
+          "Grafikkarte",
+          "Prozessor"
         ],
         answer: 1
       }
@@ -108,33 +108,33 @@ export const quizzs = [
 // Calendrier des cours dans la semaine (module = id du module)
 export const calendrier = [
   {
-    day: "Lundi",
+    day: "Montag",
     courses: [
       { heure: "08:00 - 10:00", module: 1, salle: "A1" },
       { heure: "10:15 - 12:15", module: 2, salle: "B2" } 
     ]
   },
   {
-    day: "Mardi",
+    day: "Dienstag",
     courses: [
       { heure: "09:00 - 11:00", module: 4, salle: "C3" } 
     ]
   },
   {
-    day: "Mercredi",
+    day: "Mittwoch",
     courses: [
       { heure: "08:00 - 10:00", module: 1, salle: "A1" }, 
       { heure: "13:00 - 15:00", module: 2, salle: "B2" }  
     ]
   },
   {
-    day: "Jeudi",
+    day: "Donnerstag",
     courses: [
       { heure: "10:00 - 12:00", module: 3, salle: "C3" } 
     ]
   },
   {
-    day: "Vendredi",
+    day: "Freitag",
     courses: [
       { heure: "08:00 - 10:00", module: 1, salle: "A1" }
     ]
@@ -143,33 +143,33 @@ export const calendrier = [
 
 export const calendrier2 = [
   {
-    day: "Lundi",
+    day: "Montag",
     courses: [
       { heure: "18:00 - 20:00", module: 1, salle: "A1" },
       { heure: "20:15 - 21:30", module: 2, salle: "B2" } 
     ]
   },
   {
-    day: "Mardi",
+    day: "Dienstag",
     courses: [
       { heure: "18:00 - 20:00", module: 4, salle: "C3" } 
     ]
   },
   {
-    day: "Mercredi",
+    day: "Mittwoch",
     courses: [
       { heure: "18:00 - 20:00", module: 1, salle: "A1" }, 
       { heure: "20:15 - 21:30", module: 2, salle: "B2" }  
     ]
   },
   {
-    day: "Jeudi",
+    day: "Donnerstag",
     courses: [
       { heure: "20:15 - 21:30", module: 3, salle: "C3" } 
     ]
   },
   {
-    day: "Vendredi",
+    day: "Freitag",
     courses: [
       { heure: "18:00 - 20:00", module: 1, salle: "A1" }
     ]
@@ -181,19 +181,19 @@ export const calendrier2 = [
 export const annoncements = [
   {
     id: 1,
-    message: "Bienvenue sur la plateforme E-SAGIM !",
+    message: "Willkommen auf der E-SAGIM Plattform!",
     author: 1, // ID de l'utilisateur (admin)
     date: "2024-06-24"
   },
   {
     id: 2,
-    message: "Le cours d'Algorithmique débutera lundi à 8h en salle A1.",
+    message: "Der Algorithmik-Kurs beginnt am Montag um 8 Uhr in Raum A1.",
     author: 0, // ID de l'utilisateur (prof)
     date: "2024-06-23"
   },
   {
     id: 3,
-    message: "N'oubliez pas de réviser pour le quizz de Francais mercredi.",
+    message: "Vergessen Sie nicht, für das Französisch-Quiz am Mittwoch zu lernen.",
     author: 0,
     date: "2024-06-22"
   }
@@ -331,10 +331,10 @@ export const filieres = [
 
 const calendriers = [{
   id: 1,
-  name: "Calendrier TSDI1-JOUR",
+  name: "Kalender TSDI1-JOUR",
   courses: calendrier
 }, {
   id: 2,
-  name: "Calendrier TSDI1-SOIR",
+  name: "Kalender TSDI1-SOIR",
   courses: calendrier2
 }]

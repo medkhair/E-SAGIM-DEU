@@ -14,7 +14,7 @@ function Modules() {
     filiereId: []
   });
 
-  // Gestion du changement pour la modification
+  // Änderungsverwaltung für die Bearbeitung
   const handleEditChange = (e) => {
     const { name, value, selectedOptions } = e.target;
     if (name === "filiereId") {
@@ -27,7 +27,7 @@ function Modules() {
     }
   };
 
-  // Gestion du changement pour l'ajout
+  // Änderungsverwaltung für das Hinzufügen
   const handleAddChange = (e) => {
     const { name, value, selectedOptions } = e.target;
     if (name === "filiereId") {
@@ -40,22 +40,22 @@ function Modules() {
     }
   };
 
-  // Pas de validation, juste fermeture du mode édition
+  // Keine Validierung, nur Beenden des Bearbeitungsmodus
   const handleEditSave = () => {
     setEditIdx(null);
     setEditData({});
   };
 
-  // Pas de suppression
+  // Keine Löschfunktion
   const handleDelete = (idx) => {};
 
-  // Editer un module
+  // Modul bearbeiten
   const handleEdit = (idx) => {
     setEditIdx(idx);
     setEditData(modules[idx]);
   };
 
-  // Ajouter un module (pas d'ajout, juste fermeture du modal)
+  // Modul hinzufügen (keine tatsächliche Speicherung, nur Modal schließen)
   const handleAddModule = (e) => {
     e.preventDefault();
     setAddData({
@@ -70,9 +70,9 @@ function Modules() {
       <NavBar />
       <div className="container mt-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h3 className="mb-0">Gestion des modules</h3>
+          <h3 className="mb-0">Modulverwaltung</h3>
           <button className="btn btn-success" onClick={() => setShowAdd(true)}>
-            <i className="fa fa-plus"></i> Ajouter module
+            <i className="fa fa-plus"></i> Modul hinzufügen
           </button>
         </div>
         <div className="table-responsive">
@@ -80,7 +80,7 @@ function Modules() {
             <thead className="table-light">
               <tr>
                 <th>Nom du module</th>
-                <th>Filières</th>
+                <th>Studiengänge</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -111,7 +111,7 @@ function Modules() {
                           <option key={f.id} value={f.id}>{f.name}</option>
                         ))}
                       </select>
-                      <small className="text-muted">Ctrl/Cmd+clic pour multi-sélection</small>
+                      <small className="text-muted">Strg/Cmd+Klick für Mehrfachauswahl</small>
                     </td>
                     <td>
                       <button
@@ -141,13 +141,13 @@ function Modules() {
                       <button
                         className="btn btn-warning btn-sm me-2"
                         onClick={() => handleEdit(idx)}
-                        title="Modifier"
+                        title="Bearbeiten"
                       >
                         <i className="fa fa-edit"></i>
                       </button>
                       <button
                         className="btn btn-danger btn-sm"
-                        title="Supprimer"
+                        title="Löschen"
                         // onClick={() => handleDelete(idx)} // Pas d'effet
                       >
                         <i className="fa fa-trash"></i>
@@ -158,8 +158,8 @@ function Modules() {
               )}
               {modules.length === 0 && (
                 <tr>
-                  <td colSpan={3} className="text-center text-muted">
-                    Aucun module trouvé.
+                    <td colSpan={3} className="text-center text-muted">
+                    Keine Module gefunden.
                   </td>
                 </tr>
               )}
@@ -169,7 +169,7 @@ function Modules() {
       </div>
       <Footer />
 
-      {/* Modal d'ajout */}
+      {/* Modal: Modul hinzufügen */}
       {showAdd && (
         <div
           className="modal fade show"
@@ -183,7 +183,7 @@ function Modules() {
             >
               <form onSubmit={handleAddModule}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Ajouter un module</h5>
+                  <h5 className="modal-title">Modul hinzufügen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -192,7 +192,7 @@ function Modules() {
                 </div>
                 <div className="modal-body">
                   <div className="mb-2">
-                    <label className="form-label">Nom du module</label>
+                    <label className="form-label">Name des Moduls</label>
                     <input
                       type="text"
                       className="form-control"
@@ -203,7 +203,7 @@ function Modules() {
                     />
                   </div>
                   <div className="mb-2">
-                    <label className="form-label">Filières</label>
+                    <label className="form-label">Studiengänge</label>
                     <select
                       className="form-select"
                       name="filiereId"
@@ -216,7 +216,7 @@ function Modules() {
                         <option key={f.id} value={f.id}>{f.name}</option>
                       ))}
                     </select>
-                    <small className="text-muted">Ctrl/Cmd+clic pour multi-sélection</small>
+                    <small className="text-muted">Strg/Cmd+Klick für Mehrfachauswahl</small>
                   </div>
                 </div>
                 <div className="modal-footer">
@@ -225,10 +225,10 @@ function Modules() {
                     className="btn btn-secondary"
                     onClick={() => setShowAdd(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Ajouter
+                    Hinzufügen
                   </button>
                 </div>
               </form>

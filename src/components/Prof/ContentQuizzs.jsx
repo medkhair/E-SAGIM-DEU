@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import NavBar from "../../layouts/NavBar";
 import Footer from "../../layouts/Footer";
-import { quizzs, modules, studentsResults } from "../../services/data"; // Ajoute studentsResults dans ton data.js si besoin
+import { quizzs, modules, studentsResults } from "../../services/data"; // Fügt studentsResults in deiner data.js hinzu, falls nötig
 import React, { useState } from "react";
 
 function ContentQuizzs({ moduleId }) {
@@ -22,17 +22,17 @@ function ContentQuizzs({ moduleId }) {
   const [showStudentsModal, setShowStudentsModal] = useState(false);
   const [studentsForQuizz, setStudentsForQuizz] = useState([]);
 
-  // Trouver le nom du module si moduleId est fourni
+  // Modulnamen finden, falls moduleId übergeben
   const moduleTitle = moduleId
     ? modules.find((m) => m.id === moduleId)?.name
     : null;
 
-  // Filtrer les quizzs selon l'id du module reçu en props
+  // Quizze nach übergebener moduleId filtern
   const filteredQuizzs = moduleId
     ? quizzs.filter((q) => q.moduleId === moduleId)
     : quizzs;
 
-  // Ajout du quizz (ici, juste console.log, à adapter pour un vrai backend)
+  // Quiz hinzufügen (hier nur console.log, für echtes Backend anpassen)
   const handleAddQuizz = (e) => {
     e.preventDefault();
     console.log("Nouveau quizz ajouté :", {
@@ -52,7 +52,7 @@ function ContentQuizzs({ moduleId }) {
     ]);
   };
 
-  // Gérer le changement du nombre de réponses pour une question
+  // Anzahl der Antworten pro Frage verwalten
   const handleAnswerCountChange = (qIdx, count) => {
     setQuestions(prev =>
       prev.map((q, idx) =>
@@ -70,7 +70,7 @@ function ContentQuizzs({ moduleId }) {
     );
   };
 
-  // Ajouter une nouvelle question
+  // Neue Frage hinzufügen
   const handleAddQuestion = () => {
     setQuestions(prev => [
       ...prev,
@@ -83,7 +83,7 @@ function ContentQuizzs({ moduleId }) {
     ]);
   };
 
-  // Modifier une question, une réponse ou la bonne réponse
+  // Frage, Antwort oder die richtige Antwort bearbeiten
   const handleQuestionChange = (qIdx, value) => {
     setQuestions(prev =>
       prev.map((q, idx) =>
@@ -115,13 +115,13 @@ function ContentQuizzs({ moduleId }) {
     );
   };
 
-  // Afficher le quizz dans un popup
+  // Quiz in einem Popup anzeigen
   const handleViewQuizz = (quizz) => {
     setSelectedQuizz(quizz);
     setShowViewModal(true);
   };
 
-  // Ouvre le modal d'édition avec le quizz sélectionné
+  // Öffnet das Bearbeitungs-Modal mit dem ausgewählten Quiz
   const handleEditQuizz = (quizz) => {
     setEditQuizz({
       ...quizz,
@@ -135,7 +135,7 @@ function ContentQuizzs({ moduleId }) {
     setShowEditModal(true);
   };
 
-  // Gère la modification d'une question dans le quizz à éditer
+  // Verwaltet die Änderung einer Frage im zu bearbeitenden Quiz
   const handleEditQuestionChange = (qIdx, value) => {
     setEditQuizz(prev => ({
       ...prev,
@@ -216,7 +216,7 @@ function ContentQuizzs({ moduleId }) {
     setEditQuizz(null);
   };
 
-  // Afficher les étudiants et leurs scores pour un quizz
+  // Studenten und deren Ergebnisse für ein Quiz anzeigen
   const handleShowStudents = (quizz) => {
     // Exemple : adapte selon ta structure de données
     // studentsResults doit être un tableau [{quizzId, studentName, score}]
@@ -230,16 +230,16 @@ function ContentQuizzs({ moduleId }) {
       <NavBar />
       <div className="container mt-4">
         {moduleTitle && (
-          <div className="d-flex justify-content-between align-items-center mb-4">
+            <div className="d-flex justify-content-between align-items-center mb-4">
             <h3>{moduleTitle}</h3>
             <button className="btn btn-success" onClick={() => setShowModal(true)}>
-              Ajouter quizz
+              Quiz hinzufügen
             </button>
           </div>
         )}
         {filteredQuizzs.length === 0 ? (
           <div className="alert alert-info text-center">
-            Aucun quizz trouvé pour ce module.
+            Kein Quiz für dieses Modul gefunden.
           </div>
         ) : (
           <div className="row">
@@ -257,24 +257,24 @@ function ContentQuizzs({ moduleId }) {
                     <div className="d-flex gap-2 mt-2">
                       <button
                         className="btn btn-primary"
-                        title="Voir quizz"
+                        title="Quiz anzeigen"
                         onClick={() => handleViewQuizz(q)}
                       >
                         <i className="fa fa-eye"></i>
                       </button>
                       <button
                         className="btn btn-warning"
-                        title="Modifier quizz"
+                        title="Quiz bearbeiten"
                         onClick={() => handleEditQuizz(q)}
                       >
                         <i className="fa fa-edit"></i>
                       </button>
-                      <button className="btn btn-danger" title="Supprimer quizz">
+                      <button className="btn btn-danger" title="Quiz löschen">
                         <i className="fa fa-trash"></i>
                       </button>
                       <button
                         className="btn btn-success"
-                        title="Voir les étudiants"
+                        title="Studenten anzeigen"
                         onClick={() => handleShowStudents(q)}
                       >
                         <i className="fa fa-user-graduate"></i>
@@ -289,7 +289,7 @@ function ContentQuizzs({ moduleId }) {
       </div>
       <Footer />
 
-      {/* Modal d'affichage du quizz */}
+      {/* Modal zur Anzeige des Quiz */}
       {showViewModal && selectedQuizz && (
         <div
           className="modal fade show"
@@ -301,7 +301,7 @@ function ContentQuizzs({ moduleId }) {
         >
           <div className="modal-dialog modal-lg">
             <div className="modal-content" style={{ maxHeight: "90vh", overflowY: "auto" }}>
-              <div className="modal-header">
+                <div className="modal-header">
                 <h5 className="modal-title">{selectedQuizz.title}</h5>
                 <button
                   type="button"
@@ -313,7 +313,7 @@ function ContentQuizzs({ moduleId }) {
                 {(selectedQuizz.questions || []).map((q, idx) => (
                   <div key={idx} className="mb-4">
                     <div className="fw-bold mb-2">
-                      Question {idx + 1}: {q.question}
+                      Frage {idx + 1}: {q.question}
                     </div>
                     <ul className="list-group">
                       {(q.answers || q.choices || []).map((ans, aIdx) => (
@@ -326,7 +326,7 @@ function ContentQuizzs({ moduleId }) {
                         >
                           <span className="fw-bold">{String.fromCharCode(65 + aIdx)}.</span> {ans}
                           {(q.correct === aIdx || q.answer === aIdx) && (
-                            <span className="badge bg-success ms-2">Bonne réponse</span>
+                              <span className="badge bg-success ms-2">Richtige Antwort</span>
                           )}
                         </li>
                       ))}
@@ -334,13 +334,13 @@ function ContentQuizzs({ moduleId }) {
                   </div>
                 ))}
               </div>
-              <div className="modal-footer">
+                <div className="modal-footer">
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => setShowViewModal(false)}
                 >
-                  Fermer
+                  Schließen
                 </button>
               </div>
             </div>
@@ -348,7 +348,7 @@ function ContentQuizzs({ moduleId }) {
         </div>
       )}
 
-      {/* Modal d'ajout de quizz multi-questions */}
+      {/* Modal zum Hinzufügen mehrerer Quizfragen */}
       {showModal && (
         <div
           className="modal fade show"
@@ -362,7 +362,7 @@ function ContentQuizzs({ moduleId }) {
             <div className="modal-content" style={{ maxHeight: "90vh", overflowY: "auto" }}>
               <form onSubmit={handleAddQuizz}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Ajouter un quizz</h5>
+                  <h5 className="modal-title">Quiz hinzufügen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -371,7 +371,7 @@ function ContentQuizzs({ moduleId }) {
                 </div>
                 <div className="modal-body">
                   <div className="mb-3">
-                    <label className="form-label">Titre du quizz</label>
+                    <label className="form-label">Quiz-Titel</label>
                     <input
                       type="text"
                       className="form-control"
@@ -383,12 +383,12 @@ function ContentQuizzs({ moduleId }) {
                   {questions.map((q, qIdx) => (
                     <div key={qIdx} className="border rounded p-3 mb-3 position-relative">
                       <div className="mb-2 fw-bold d-flex justify-content-between align-items-center">
-                        <span>Question {qIdx + 1}</span>
+                        <span>Frage {qIdx + 1}</span>
                         {questions.length > 1 && (
                           <button
                             type="button"
                             className="btn btn-sm btn-danger"
-                            title="Supprimer cette question"
+                            title="Frage löschen"
                             onClick={() => {
                               setQuestions(prev => prev.filter((_, idx) => idx !== qIdx));
                             }}
@@ -398,7 +398,7 @@ function ContentQuizzs({ moduleId }) {
                         )}
                       </div>
                       <div className="mb-2">
-                        <label className="form-label">Intitulé de la question</label>
+                        <label className="form-label">Fragetext</label>
                         <input
                           type="text"
                           className="form-control"
@@ -408,7 +408,7 @@ function ContentQuizzs({ moduleId }) {
                         />
                       </div>
                       <div className="mb-2">
-                        <label className="form-label">Nombre de réponses</label>
+                        <label className="form-label">Anzahl der Antworten</label>
                         <select
                           className="form-select"
                           value={q.answerCount}
@@ -420,7 +420,7 @@ function ContentQuizzs({ moduleId }) {
                         </select>
                       </div>
                       <div className="mb-2">
-                        <label className="form-label">Réponses</label>
+                        <label className="form-label">Antworten</label>
                         {q.answers.map((ans, aIdx) => (
                           <div className="input-group mb-2" key={aIdx}>
                             <span className="input-group-text">{String.fromCharCode(65 + aIdx)}</span>
@@ -437,12 +437,12 @@ function ContentQuizzs({ moduleId }) {
                                 name={`correct-${qIdx}`}
                                 checked={q.correct === aIdx}
                                 onChange={() => handleCorrectChange(qIdx, aIdx)}
-                                title="Bonne réponse"
+                                title="Richtige Antwort"
                               />
                             </div>
                           </div>
                         ))}
-                        <small className="text-muted">Cochez la bonne réponse.</small>
+                        <small className="text-muted">Kreuzen Sie die richtige Antwort an.</small>
                       </div>
                     </div>
                   ))}
@@ -452,7 +452,7 @@ function ContentQuizzs({ moduleId }) {
                       className="btn btn-outline-primary"
                       onClick={handleAddQuestion}
                     >
-                      <i className="fa fa-plus"></i> Ajouter une autre question
+                      <i className="fa fa-plus"></i> Weitere Frage hinzufügen
                     </button>
                   </div>
                 </div>
@@ -462,10 +462,10 @@ function ContentQuizzs({ moduleId }) {
                     className="btn btn-secondary"
                     onClick={() => setShowModal(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Ajouter
+                    Hinzufügen
                   </button>
                 </div>
               </form>
@@ -474,7 +474,7 @@ function ContentQuizzs({ moduleId }) {
         </div>
       )}
 
-      {/* Modal d'édition de quizz */}
+      {/* Modal zur Bearbeitung des Quiz */}
       {showEditModal && editQuizz && (
         <div
           className="modal fade show"
@@ -488,7 +488,7 @@ function ContentQuizzs({ moduleId }) {
             <div className="modal-content" style={{ maxHeight: "90vh", overflowY: "auto" }}>
               <form onSubmit={handleEditQuizzSubmit}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Modifier le quizz</h5>
+                  <h5 className="modal-title">Quiz bearbeiten</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -496,8 +496,8 @@ function ContentQuizzs({ moduleId }) {
                   ></button>
                 </div>
                 <div className="modal-body">
-                  <div className="mb-3">
-                    <label className="form-label">Titre du quizz</label>
+                    <div className="mb-3">
+                    <label className="form-label">Quiz-Titel</label>
                     <input
                       type="text"
                       className="form-control"
@@ -509,12 +509,12 @@ function ContentQuizzs({ moduleId }) {
                   {editQuizz.questions.map((q, qIdx) => (
                     <div key={qIdx} className="border rounded p-3 mb-3 position-relative">
                       <div className="mb-2 fw-bold d-flex justify-content-between align-items-center">
-                        <span>Question {qIdx + 1}</span>
+                        <span>Frage {qIdx + 1}</span>
                         {editQuizz.questions.length > 1 && (
                           <button
                             type="button"
                             className="btn btn-sm btn-danger"
-                            title="Supprimer cette question"
+                            title="Frage löschen"
                             onClick={() => handleEditRemoveQuestion(qIdx)}
                           >
                             <i className="fa fa-trash"></i>
@@ -522,7 +522,7 @@ function ContentQuizzs({ moduleId }) {
                         )}
                       </div>
                       <div className="mb-2">
-                        <label className="form-label">Intitulé de la question</label>
+                        <label className="form-label">Fragetext</label>
                         <input
                           type="text"
                           className="form-control"
@@ -532,7 +532,7 @@ function ContentQuizzs({ moduleId }) {
                         />
                       </div>
                       <div className="mb-2">
-                        <label className="form-label">Nombre de réponses</label>
+                        <label className="form-label">Anzahl der Antworten</label>
                         <select
                           className="form-select"
                           value={q.answerCount}
@@ -544,7 +544,7 @@ function ContentQuizzs({ moduleId }) {
                         </select>
                       </div>
                       <div className="mb-2">
-                        <label className="form-label">Réponses</label>
+                        <label className="form-label">Antworten</label>
                         {q.answers.map((ans, aIdx) => (
                           <div className="input-group mb-2" key={aIdx}>
                             <span className="input-group-text">{String.fromCharCode(65 + aIdx)}</span>
@@ -561,12 +561,12 @@ function ContentQuizzs({ moduleId }) {
                                 name={`edit-correct-${qIdx}`}
                                 checked={q.correct === aIdx}
                                 onChange={() => handleEditCorrectChange(qIdx, aIdx)}
-                                title="Bonne réponse"
+                                title="Richtige Antwort"
                               />
                             </div>
                           </div>
                         ))}
-                        <small className="text-muted">Cochez la bonne réponse.</small>
+                        <small className="text-muted">Kreuzen Sie die richtige Antwort an.</small>
                       </div>
                     </div>
                   ))}
@@ -576,7 +576,7 @@ function ContentQuizzs({ moduleId }) {
                       className="btn btn-outline-primary"
                       onClick={handleEditAddQuestion}
                     >
-                      <i className="fa fa-plus"></i> Ajouter une autre question
+                      <i className="fa fa-plus"></i> Weitere Frage hinzufügen
                     </button>
                   </div>
                 </div>
@@ -586,10 +586,10 @@ function ContentQuizzs({ moduleId }) {
                     className="btn btn-secondary"
                     onClick={() => setShowEditModal(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Enregistrer
+                    Speichern
                   </button>
                 </div>
               </form>
@@ -598,7 +598,7 @@ function ContentQuizzs({ moduleId }) {
         </div>
       )}
 
-      {/* Modal des étudiants et scores */}
+      {/* Modal: Studenten und Ergebnisse */}
       {showStudentsModal && (
         <div
           className="modal fade show"
@@ -611,7 +611,7 @@ function ContentQuizzs({ moduleId }) {
           <div className="modal-dialog">
             <div className="modal-content">
               <div className="modal-header">
-                <h5 className="modal-title">Étudiants et scores</h5>
+                <h5 className="modal-title">Studenten und Ergebnisse</h5>
                 <button
                   type="button"
                   className="btn-close"
@@ -620,13 +620,13 @@ function ContentQuizzs({ moduleId }) {
               </div>
               <div className="modal-body">
                 {studentsForQuizz.length === 0 ? (
-                  <div className="text-center text-muted">Aucun résultat pour ce quizz.</div>
+                  <div className="text-center text-muted">Keine Ergebnisse für dieses Quiz.</div>
                 ) : (
                   <table className="table">
                     <thead>
                       <tr>
-                        <th>Étudiant</th>
-                        <th>Score</th>
+                        <th>Student</th>
+                        <th>Punktzahl</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -646,7 +646,7 @@ function ContentQuizzs({ moduleId }) {
                   className="btn btn-secondary"
                   onClick={() => setShowStudentsModal(false)}
                 >
-                  Fermer
+                  Schließen
                 </button>
               </div>
             </div>
@@ -660,7 +660,7 @@ function ContentQuizzs({ moduleId }) {
 export default ContentQuizzs;
 
 /*
-Exemple à ajouter dans data.js :
+Beispiel zur Ergänzung in data.js:
 export const studentsResults = [
   { quizzId: 1, studentName: "Ali", score: 8 },
   { quizzId: 1, studentName: "Sara", score: 10 },

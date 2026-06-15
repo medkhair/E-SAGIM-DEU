@@ -35,7 +35,7 @@ function SideBar({ modules }) {
     }
   }, []);
 
-  // filtrer les modules qu'ils enseignent
+  // Module filtern, die sie unterrichten
   const profModules = user.role === "prof" && Array.isArray(user.modules)
   ? modules.filter(m => user.modules.includes(m.id))
   : [];
@@ -81,7 +81,7 @@ function SideBar({ modules }) {
                     className="nav-link dropdown-toggle"
                     data-bs-toggle="dropdown"
                   >
-                    <i className="fa fa-book me-2"></i>Cours
+                    <i className="fa fa-book me-2"></i>Kurse
                   </a>
                   <div className="dropdown-menu bg-transparent border-0">
                     {modules.map((module) => (
@@ -101,7 +101,7 @@ function SideBar({ modules }) {
                     className="nav-link dropdown-toggle"
                     data-bs-toggle="dropdown"
                   >
-                    <i className="fa fa-question-circle me-2"></i>Quizz
+                    <i className="fa fa-question-circle me-2"></i>Quiz
                   </a>
                   <div className="dropdown-menu bg-transparent border-0">
                     {modules.map((module) => (
@@ -116,10 +116,10 @@ function SideBar({ modules }) {
                   </div>
                 </div>
                 <Link to="/etudiant/calendrier" className="nav-item nav-link">
-                  <i className="fa fa-calendar me-2"></i>Calendrier
+                  <i className="fa fa-calendar me-2"></i>Kalender
                 </Link>
                 <Link to="/etudiant/announcements" className="nav-item nav-link">
-                  <i className="fa fa-bullhorn me-2"></i>Annoncements
+                  <i className="fa fa-bullhorn me-2"></i>Ankündigungen
                 </Link>
               </>
             )}
@@ -136,7 +136,7 @@ function SideBar({ modules }) {
                     className="nav-link dropdown-toggle"
                     data-bs-toggle="dropdown"
                   >
-                    <i className="fa fa-book me-2"></i>Cours
+                    <i className="fa fa-book me-2"></i>Kurse
                   </a>
                   <div className="dropdown-menu bg-transparent border-0">
                     {profModules.map((module) => (
@@ -156,7 +156,7 @@ function SideBar({ modules }) {
                     className="nav-link dropdown-toggle"
                     data-bs-toggle="dropdown"
                   >
-                    <i className="fa fa-question-circle me-2"></i>Quizz
+                    <i className="fa fa-question-circle me-2"></i>Quiz
                   </a>
                   <div className="dropdown-menu bg-transparent border-0">
                     {profModules.map((module) => (
@@ -171,10 +171,10 @@ function SideBar({ modules }) {
                   </div>
                 </div>
                 <Link to="/prof/calendrier" className="nav-item nav-link">
-                  <i className="fa fa-calendar me-2"></i>Calendrier
+                  <i className="fa fa-calendar me-2"></i>Kalender
                 </Link>
                 <Link to="/prof/announcements" className="nav-item nav-link">
-                  <i className="fa fa-bullhorn me-2"></i>Annoncements
+                  <i className="fa fa-bullhorn me-2"></i>Ankündigungen
                 </Link>
               </>
             )}
@@ -186,19 +186,19 @@ function SideBar({ modules }) {
                   <i className="fa fa-tachometer-alt me-2"></i>Dashboard
                 </Link>
                 <Link to="/admin/utilisateurs" className="nav-item nav-link">
-                  <i className="fa fa-users me-2"></i>Utilisateurs
+                  <i className="fa fa-users me-2"></i>Benutzer
                 </Link>
                 <Link to="/admin/modules" className="nav-item nav-link">
-                  <i className="fa fa-book me-2"></i>Modules
+                  <i className="fa fa-book me-2"></i>Module
                 </Link>
                 <Link to="/admin/filieres" className="nav-item nav-link">
-                  <i className="fa fa-graduation-cap me-2"></i>Filieres
+                  <i className="fa fa-graduation-cap me-2"></i>Studiengänge
                 </Link>
                 <Link to="/admin/calendrier" className="nav-item nav-link">
-                  <i className="fa fa-calendar me-2"></i>Calendrier
+                  <i className="fa fa-calendar me-2"></i>Kalender
                 </Link>
                 <Link to="/admin/announcements" className="nav-item nav-link">
-                  <i className="fa fa-bullhorn me-2"></i>Annoncements
+                  <i className="fa fa-bullhorn me-2"></i>Ankündigungen
                 </Link>
               </>
             )}

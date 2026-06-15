@@ -4,7 +4,7 @@ import Footer from "../../layouts/Footer";
 import { quizzs } from "../../services/data";
 
 function ContentQuizzs({ moduleId }) {
-  // Filtrer les quizzs selon l'id du module reçu en props
+  // Quizzes nach Modul-ID filtern
   const filteredQuizzs = moduleId
     ? quizzs.filter((q) => q.moduleId === moduleId)
     : quizzs;
@@ -15,7 +15,7 @@ function ContentQuizzs({ moduleId }) {
         <NavBar />
         <div className="container mt-4">
           <div className="alert alert-info text-center">
-            Aucun quizz trouvé pour ce module.
+            Kein Quiz für dieses Modul gefunden.
           </div>
         </div>
         <Footer />
@@ -42,8 +42,8 @@ function ContentQuizzs({ moduleId }) {
                     <Link
                       to={`/etudiant/quizz/${q.moduleId}/${q.id}`}
                       className="btn btn-primary mt-2"
-                    >
-                      Commencer quizz
+                      >
+                      Quiz starten
                     </Link>
                   </div>
                 </div>

@@ -25,7 +25,7 @@ function ContentCourses({ moduleId }) {
     ? modules.find((m) => m.id === moduleId)?.name
     : null;
 
-  // Ajout du cours
+  // Kurs hinzufügen
   const handleAddCourse = (e) => {
     e.preventDefault();
     let materialValue = newCourse.materialType === "pdf" ? pdfPath : newCourse.material;
@@ -40,7 +40,7 @@ function ContentCourses({ moduleId }) {
     setPdfPath("");
   };
 
-  // Préparation de l'édition
+  // Vorbereitung der Bearbeitung
   const handleEditClick = (course) => {
     setEditCourse(course);
     setEditPdfFile(null);
@@ -48,7 +48,7 @@ function ContentCourses({ moduleId }) {
     setShowEditModal(true);
   };
 
-  // Edition du cours
+  // Kurs bearbeiten
   const handleEditCourse = (e) => {
     e.preventDefault();
     let materialValue = editCourse.materialType === "pdf" ? editPdfPath : editCourse.material;
@@ -90,16 +90,16 @@ function ContentCourses({ moduleId }) {
         <NavBar />
         <div className="container mt-4">
           {moduleTitle && (
-            <div className="d-flex justify-content-between align-items-center mb-4">
+              <div className="d-flex justify-content-between align-items-center mb-4">
               <h3>{moduleTitle}</h3>
               <button className="btn btn-success" onClick={() => setShowModal(true)}>
-                Ajouter cours
+                Kurs hinzufügen
               </button>
             </div>
           )}
           {filteredCourses.length === 0 ? (
             <div className="alert alert-info text-center">
-              Aucun cours trouvé pour ce module.
+              Keine Kurse für dieses Modul gefunden.
             </div>
           ) : (
             <div className="row">
@@ -115,17 +115,17 @@ function ContentCourses({ moduleId }) {
                     <div className="card-body d-flex flex-column align-items-center justify-content-center">
                       <h5 className="card-title">{c.title}</h5>
                       <div className="d-flex gap-2 mt-2">
-                        <button className="btn btn-primary" title="Voir matériel">
+                        <button className="btn btn-primary" title="Material ansehen">
                           <i className="fa fa-eye"></i>
                         </button>
                         <button
                           className="btn btn-warning"
-                          title="Modifier matériel"
+                          title="Material bearbeiten"
                           onClick={() => handleEditClick(c)}
                         >
                           <i className="fa fa-edit"></i>
                         </button>
-                        <button className="btn btn-danger" title="Supprimer cours">
+                        <button className="btn btn-danger" title="Kurs löschen">
                           <i className="fa fa-trash"></i>
                         </button>
                       </div>
@@ -139,7 +139,7 @@ function ContentCourses({ moduleId }) {
         <Footer />
       </div>
 
-      {/* Modal d'ajout de cours */}
+      {/* Modal: Kurs hinzufügen */}
       {showModal && (
         <div
           className="modal fade show"
@@ -153,7 +153,7 @@ function ContentCourses({ moduleId }) {
             <div className="modal-content">
               <form onSubmit={handleAddCourse}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Ajouter un cours</h5>
+                  <h5 className="modal-title">Kurs hinzufügen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -162,7 +162,7 @@ function ContentCourses({ moduleId }) {
                 </div>
                 <div className="modal-body">
                   <div className="mb-3">
-                    <label className="form-label">Titre du cours</label>
+                    <label className="form-label">Kurstitel</label>
                     <input
                       type="text"
                       className="form-control"
@@ -174,7 +174,7 @@ function ContentCourses({ moduleId }) {
                     />
                   </div>
                   <div className="mb-3">
-                    <label className="form-label">Type de matériel</label>
+                    <label className="form-label">Materialtyp</label>
                     <select
                       className="form-select"
                       value={newCourse.materialType}
@@ -185,12 +185,12 @@ function ContentCourses({ moduleId }) {
                       }}
                     >
                       <option value="pdf">PDF</option>
-                      <option value="link">Lien</option>
+                      <option value="link">Link</option>
                     </select>
                   </div>
                   {newCourse.materialType === "pdf" ? (
                     <div className="mb-3">
-                      <label className="form-label">Sélectionner un PDF</label>
+                      <label className="form-label">PDF auswählen</label>
                       <input
                         type="file"
                         accept="application/pdf"
@@ -200,13 +200,13 @@ function ContentCourses({ moduleId }) {
                       />
                       {pdfFile && (
                         <div className="mt-2">
-                          <span className="text-success">PDF sélectionné : {pdfFile.name}</span>
+                          <span className="text-success">Ausgewählte PDF : {pdfFile.name}</span>
                         </div>
                       )}
                     </div>
                   ) : (
                     <div className="mb-3">
-                      <label className="form-label">Lien du matériel</label>
+                      <label className="form-label">Material-Link</label>
                       <input
                         type="url"
                         className="form-control"
@@ -214,7 +214,7 @@ function ContentCourses({ moduleId }) {
                         onChange={e =>
                           setNewCourse({ ...newCourse, material: e.target.value })
                         }
-                        placeholder="https://exemple.com"
+                        placeholder="https://beispiel.com"
                         required
                       />
                     </div>
@@ -226,10 +226,10 @@ function ContentCourses({ moduleId }) {
                     className="btn btn-secondary"
                     onClick={() => setShowModal(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Ajouter
+                    Hinzufügen
                   </button>
                 </div>
               </form>
@@ -238,7 +238,7 @@ function ContentCourses({ moduleId }) {
         </div>
       )}
 
-      {/* Modal d'édition de cours */}
+      {/* Modal: Kurs bearbeiten */}
       {showEditModal && editCourse && (
         <div
           className="modal fade show"
@@ -252,7 +252,7 @@ function ContentCourses({ moduleId }) {
             <div className="modal-content">
               <form onSubmit={handleEditCourse}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Modifier le cours</h5>
+                  <h5 className="modal-title">Kurs bearbeiten</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -261,7 +261,7 @@ function ContentCourses({ moduleId }) {
                 </div>
                 <div className="modal-body">
                   <div className="mb-3">
-                    <label className="form-label">Titre du cours</label>
+                    <label className="form-label">Kurstitel</label>
                     <input
                       type="text"
                       className="form-control"
@@ -273,7 +273,7 @@ function ContentCourses({ moduleId }) {
                     />
                   </div>
                   <div className="mb-3">
-                    <label className="form-label">Type de matériel</label>
+                    <label className="form-label">Materialtyp</label>
                     <select
                       className="form-select"
                       value={editCourse.materialType}
@@ -284,12 +284,12 @@ function ContentCourses({ moduleId }) {
                       }}
                     >
                       <option value="pdf">PDF</option>
-                      <option value="link">Lien</option>
+                      <option value="link">Link</option>
                     </select>
                   </div>
                   {editCourse.materialType === "pdf" ? (
                     <div className="mb-3">
-                      <label className="form-label">Sélectionner un PDF</label>
+                      <label className="form-label">PDF auswählen</label>
                       <input
                         type="file"
                         accept="application/pdf"
@@ -298,18 +298,18 @@ function ContentCourses({ moduleId }) {
                       />
                       {editPdfFile && (
                         <div className="mt-2">
-                          <span className="text-success">PDF sélectionné : {editPdfFile.name}</span>
+                          <span className="text-success">Ausgewählte PDF : {editPdfFile.name}</span>
                         </div>
                       )}
                       {!editPdfFile && editPdfPath && (
                         <div className="mt-2">
-                          <span className="text-info">PDF actuel : {editPdfPath.split("/").pop()}</span>
+                          <span className="text-info">Aktuelle PDF : {editPdfPath.split("/").pop()}</span>
                         </div>
                       )}
                     </div>
                   ) : (
                     <div className="mb-3">
-                      <label className="form-label">Lien du matériel</label>
+                      <label className="form-label">Material-Link</label>
                       <input
                         type="url"
                         className="form-control"
@@ -329,10 +329,10 @@ function ContentCourses({ moduleId }) {
                     className="btn btn-secondary"
                     onClick={() => setShowEditModal(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-warning">
-                    Modifier
+                    Bearbeiten
                   </button>
                 </div>
               </form>

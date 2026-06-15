@@ -4,7 +4,7 @@ import NavBar from "../../layouts/NavBar";
 import Footer from "../../layouts/Footer";
 
 function ProfsManagement() {
-  // Filtrer les profs depuis users
+  // Dozenten aus `users` filtern
   const [profs, setProfs] = useState(
     users
       .filter(u => u.user.role === "prof")
@@ -61,9 +61,9 @@ function ProfsManagement() {
       <NavBar />
       <div className="container mt-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h3 className="mb-0">Gestion des professeurs</h3>
+          <h3 className="mb-0">Professorenverwaltung</h3>
           <button className="btn btn-success" onClick={() => setShowAdd(true)}>
-            <i className="fa fa-plus"></i> Ajouter professeur
+            <i className="fa fa-plus"></i> Professor hinzufügen
           </button>
         </div>
         <div className="table-responsive">
@@ -76,7 +76,7 @@ function ProfsManagement() {
                 <th>Prénom</th>
                 <th>Email</th>
                 <th>Téléphone</th>
-                <th>Filières</th>
+                <th>Studiengänge</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -188,13 +188,13 @@ function ProfsManagement() {
                       <button
                         className="btn btn-warning btn-sm me-2"
                         onClick={() => handleEdit(idx)}
-                        title="Modifier"
+                        title="Bearbeiten"
                       >
                         <i className="fa fa-edit"></i>
                       </button>
                       <button
                         className="btn btn-danger btn-sm"
-                        title="Supprimer"
+                        title="Löschen"
                       >
                         <i className="fa fa-trash"></i>
                       </button>
@@ -205,7 +205,7 @@ function ProfsManagement() {
               {profs.length === 0 && (
                 <tr>
                   <td colSpan={8} className="text-center text-muted">
-                    Aucun professeur trouvé.
+                    Kein Professor gefunden.
                   </td>
                 </tr>
               )}
@@ -255,7 +255,7 @@ function ProfsManagement() {
                 }}
               >
                 <div className="modal-header">
-                  <h5 className="modal-title">Ajouter un professeur</h5>
+                  <h5 className="modal-title">Professor hinzufügen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -340,7 +340,7 @@ function ProfsManagement() {
                     />
                   </div>
                   <div className="mb-2">
-                    <label className="form-label">Filières</label>
+                    <label className="form-label">Studiengänge</label>
                     <select
                       className="form-select"
                       name="filieres"
@@ -353,7 +353,7 @@ function ProfsManagement() {
                         <option key={f.id} value={f.id}>{f.name}</option>
                       ))}
                     </select>
-                    <small className="text-muted">Maintenez Ctrl (Windows) ou Cmd (Mac) pour sélectionner plusieurs filières.</small>
+                    <small className="text-muted">Strg (Windows) oder Cmd (Mac) gedrückt halten, um mehrere Studiengänge auszuwählen.</small>
                   </div>
                 </div>
                 <div className="modal-footer">
@@ -362,10 +362,10 @@ function ProfsManagement() {
                     className="btn btn-secondary"
                     onClick={() => setShowAdd(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Ajouter
+                    Hinzufügen
                   </button>
                 </div>
               </form>

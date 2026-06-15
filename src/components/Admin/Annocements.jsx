@@ -8,13 +8,13 @@ function Annocements({ annoncements, onPublish }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  // Associer chaque annoncement à son auteur complet
+  // Jedem Ankündigungs-Eintrag den vollständigen Autor zuordnen
   const getAuthor = (authorId) => {
     const entry = users.find((u) => u.id === authorId);
     return entry ? entry.user : null;
   };
 
-  // Trier les annoncements du plus récent au plus ancien
+  // Ankündigungen vom neuesten zum ältesten sortieren
   const sorted = [...annoncements]
     .map((a) => ({
       ...a,
@@ -22,17 +22,17 @@ function Annocements({ annoncements, onPublish }) {
     }))
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  // Publier un nouvel annoncement
+  // Neue Ankündigung veröffentlichen
   const handlePublish = (e) => {
     e.preventDefault();
     if (!message.trim()) {
-      setError("Le message ne peut pas être vide.");
+      setError("Die Nachricht darf nicht leer sein.");
       return;
     }
     // Récupérer l'utilisateur connecté (prof ou admin)
     const user = JSON.parse(localStorage.getItem("user") || "{}");
     if (!user || !user.role) {
-      setError("Utilisateur non authentifié.");
+      setError("Benutzer nicht authentifiziert.");
       return;
     }
     const newAnn = {
@@ -54,12 +54,12 @@ function Annocements({ annoncements, onPublish }) {
       <NavBar />
       <div className="container mt-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h3 className="text-center flex-grow-1">Annoncements</h3>
+          <h3 className="text-center flex-grow-1">Ankündigungen</h3>
           <button
             className="btn btn-success ms-3"
             onClick={() => setShowModal(true)}
           >
-            <i className="fa fa-plus"></i> Publier un annoncement
+            <i className="fa fa-plus"></i> Ankündigung veröffentlichen
           </button>
         </div>
         <div className="row justify-content-center">
@@ -75,17 +75,17 @@ function Annocements({ annoncements, onPublish }) {
                             ? "Admin"
                             : a.authorObj.role === "prof"
                             ? "Prof"
-                            : "Étudiant"
+                            : "Student"
                           ) +
                           " : " +
                           (a.authorObj.nom || a.authorObj.name)
-                        : "Auteur inconnu"}
+                        : "Autor unbekannt"}
                     </small>
                     <div className="d-flex align-items-center gap-2">
                       <small className="text-muted">{a.date}</small>
                       <button
                         className="btn btn-danger btn-sm"
-                        title="Supprimer"
+                        title="Löschen"
                         // onClick={() => handleDelete(a.id)}
                       >
                         <i className="fa fa-trash"></i>
@@ -97,7 +97,7 @@ function Annocements({ annoncements, onPublish }) {
             ))}
             {sorted.length === 0 && (
               <div className="alert alert-info text-center">
-                Aucun annoncement pour le moment.
+                Derzeit keine Ankündigungen.
               </div>
             )}
           </div>
@@ -105,7 +105,7 @@ function Annocements({ annoncements, onPublish }) {
       </div>
       <Footer />
 
-      {/* Modal publier annoncement */}
+      {/* Modal: Ankündigung veröffentlichen */}
       {showModal && (
         <div
           className="modal fade show"
@@ -119,7 +119,7 @@ function Annocements({ annoncements, onPublish }) {
             <div className="modal-content">
               <form onSubmit={handlePublish}>
                 <div className="modal-header">
-                  <h5 className="modal-title">Publier un annoncement</h5>
+                  <h5 className="modal-title">Ankündigung veröffentlichen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -132,7 +132,7 @@ function Annocements({ annoncements, onPublish }) {
                 </div>
                 <div className="modal-body">
                   <div className="mb-3">
-                    <label className="form-label">Message</label>
+                    <label className="form-label">Nachricht</label>
                     <textarea
                       className="form-control"
                       value={message}
@@ -155,10 +155,10 @@ function Annocements({ annoncements, onPublish }) {
                       setError("");
                     }}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Publier
+                    Veröffentlichen
                   </button>
                 </div>
               </form>

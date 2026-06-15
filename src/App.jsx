@@ -12,7 +12,7 @@ import ProfilePage from './pages/Shared/ProfilePage.jsx';
 import Login from './pages/Etudiant/Login.jsx';
 
 
-// Prof pages
+// Prof-Seiten
 
 import HomeProf from './pages/Prof/Home.jsx';
 import LoginProf from './pages/Prof/Login.jsx';
@@ -38,7 +38,8 @@ import AnnoncementsPageAdmin from './pages/Admin/AnnoncementsPage.jsx';
 
 /*
 
-// Admin pages (à créer si besoin)
+
+// Admin-Seiten (bei Bedarf erstellen)
 import AdminUtilisateurs from './pages/Admin/Utilisateurs.jsx';
 import AdminModules from './pages/Admin/Modules.jsx';
 import AdminFilieres from './pages/Admin/Filieres.jsx';
@@ -76,7 +77,7 @@ function RequireAuth({ children, allowedRoles }) {
 
 
 
-// Redirection dynamique selon le rôle
+// Dynamische Weiterleitung je nach Rolle
 function RoleRedirect() {
   const user = JSON.parse(localStorage.getItem("user") || "{}");
   if (user.role === "prof") return <Navigate to="/prof/" replace />;
@@ -89,11 +90,11 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          {/* Login */}
+          {/* Anmeldung */}
           <Route path="/etudiant/login" element={<Login />} />
           <Route path="/prof/login" element={<LoginProf />} />
           <Route path="/admin/login" element={<LoginAdmin />} />
-          {/* Etudiant */}
+          {/* Studenten */}
           <Route
             path="/etudiant/*"
             element={
@@ -113,7 +114,7 @@ function App() {
               </RequireAuth>
             }
           />
-          {/* Prof */}
+          {/* Dozenten */}
           <Route
             path="/prof/*"
             element={
@@ -132,7 +133,7 @@ function App() {
               </RequireAuth>
             }
           />
-          {/* Admin */}
+          {/* Admin-Bereich */}
 
           <Route
             path="/admin/*"

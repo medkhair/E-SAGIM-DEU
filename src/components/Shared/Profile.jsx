@@ -4,9 +4,9 @@ import Footer from "../../layouts/Footer";
 import { users } from "../../services/data";
 
 function Profile() {
-  // Récupérer l'utilisateur connecté depuis le localStorage
+  // Angemeldeten Benutzer aus localStorage abrufen
   const userLS = JSON.parse(localStorage.getItem("user") || "null");
-  // Trouver l'objet user complet dans users (pour avoir toutes les infos à jour)
+  // Vollständiges Benutzerobjekt in users finden (um aktuelle Daten zu haben)
   const userEntry = users.find((u) => u.user.email === userLS?.email);
   const initialUser = userEntry ? userEntry.user : null;
 
@@ -21,7 +21,7 @@ function Profile() {
         <NavBar />
         <div className="container mt-5">
           <div className="alert alert-danger text-center">
-            Utilisateur introuvable.
+            Benutzer nicht gefunden.
           </div>
         </div>
         <Footer />
@@ -51,7 +51,7 @@ function Profile() {
       motPasse: motPasse ? motPasse : etudiant.motPasse,
       image: image,
     });
-    setMessage("Profil mis à jour !");
+    setMessage("Profil aktualisiert !");
     setMotPasse("");
   };
 
@@ -59,7 +59,7 @@ function Profile() {
     <div className="content">
       <NavBar />
       <div className="container mt-5">
-        <h3 className="mb-4 text-center">Mon Profil</h3>
+        <h3 className="mb-4 text-center">Mein Profil</h3>
         <div className="row justify-content-center">
           <div className="col-md-6">
             <form onSubmit={handleSubmit} className="card p-4">
@@ -87,7 +87,7 @@ function Profile() {
               </div>
               {etudiant.codeAppogee && (
                 <div className="mb-3">
-                  <label className="form-label">Code Apogée</label>
+                  <label className="form-label">Apogée-Code</label>
                   <input
                     type="text"
                     className="form-control"
@@ -98,7 +98,7 @@ function Profile() {
               )}
               {etudiant.codeProf && (
                 <div className="mb-3">
-                  <label className="form-label">Code Prof</label>
+                  <label className="form-label">Prof-Code</label>
                   <input
                     type="text"
                     className="form-control"
@@ -109,7 +109,7 @@ function Profile() {
               )}
               {etudiant.codeAdmin && (
                 <div className="mb-3">
-                  <label className="form-label">Code Admin</label>
+                  <label className="form-label">Admin-Code</label>
                   <input
                     type="text"
                     className="form-control"
@@ -119,7 +119,7 @@ function Profile() {
                 </div>
               )}
               <div className="mb-3">
-                <label className="form-label">Nom</label>
+                <label className="form-label">Nachname</label>
                 <input
                   type="text"
                   className="form-control"
@@ -128,7 +128,7 @@ function Profile() {
                 />
               </div>
               <div className="mb-3">
-                <label className="form-label">Prénom</label>
+                <label className="form-label">Vorname</label>
                 <input
                   type="text"
                   className="form-control"
@@ -146,7 +146,7 @@ function Profile() {
                 />
               </div>
               <div className="mb-3">
-                <label className="form-label">Téléphone</label>
+                <label className="form-label">Telefon</label>
                 <input
                   type="text"
                   className="form-control"
@@ -155,17 +155,17 @@ function Profile() {
                 />
               </div>
               <div className="mb-3">
-                <label className="form-label">Nouveau mot de passe</label>
+                <label className="form-label">Neues Passwort</label>
                 <input
                   type="password"
                   className="form-control"
                   value={motPasse}
                   onChange={handlePasswordChange}
-                  placeholder="Changer le mot de passe"
+                  placeholder="Passwort ändern"
                 />
               </div>
               <button type="submit" className="btn btn-primary w-100">
-                Mettre à jour
+                Aktualisieren
               </button>
               {message && (
                 <div className="alert alert-success mt-3 text-center">

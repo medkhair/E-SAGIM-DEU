@@ -5,7 +5,7 @@ import Footer from "../../layouts/Footer";
 import { filieres } from "../../services/data";
 
 function StudentsManagement() {
-  // Filtrer les étudiants depuis users
+  // Studenten aus `users` filtern
   const [students, setStudents] = useState(
     users
       .filter(u => u.user.role === "etudiant")
@@ -29,7 +29,7 @@ function StudentsManagement() {
 
   // CRUD handlers
   const handleDelete = (idx) => {
-    if (window.confirm("Supprimer cet étudiant ?")) {
+    if (window.confirm("Diesen Studenten löschen?")) {
       setStudents(students.filter((_, i) => i !== idx));
     }
   };
@@ -52,9 +52,9 @@ function StudentsManagement() {
       <NavBar />
       <div className="container mt-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h3 className="mb-0">Gestion des étudiants</h3>
+          <h3 className="mb-0">Studentenverwaltung</h3>
           <button className="btn btn-success" onClick={() => setShowAdd(true)}>
-            <i className="fa fa-plus"></i> Ajouter étudiant
+            <i className="fa fa-plus"></i> Student hinzufügen
           </button>
         </div>
         <div className="table-responsive">
@@ -67,7 +67,7 @@ function StudentsManagement() {
                 <th>Prénom</th>
                 <th>Email</th>
                 <th>Téléphone</th>
-                <th>Filière</th>
+                <th>Studiengang</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -175,13 +175,13 @@ function StudentsManagement() {
                       <button
                         className="btn btn-warning btn-sm me-2"
                         onClick={() => handleEdit(idx)}
-                        title="Modifier"
+                        title="Bearbeiten"
                       >
                         <i className="fa fa-edit"></i>
                       </button>
                       <button
                         className="btn btn-danger btn-sm"
-                        title="Supprimer"
+                        title="Löschen"
                         onClick={() => handleDelete(idx)}
                       >
                         <i className="fa fa-trash"></i>
@@ -192,8 +192,8 @@ function StudentsManagement() {
               )}
               {students.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="text-center text-muted">
-                    Aucun étudiant trouvé.
+                    <td colSpan={8} className="text-center text-muted">
+                    Kein Student gefunden.
                   </td>
                 </tr>
               )}
@@ -242,7 +242,7 @@ function StudentsManagement() {
                 }}
               >
                 <div className="modal-header">
-                  <h5 className="modal-title">Ajouter un étudiant</h5>
+                  <h5 className="modal-title">Student hinzufügen</h5>
                   <button
                     type="button"
                     className="btn-close"
@@ -327,7 +327,7 @@ function StudentsManagement() {
                     />
                   </div>
                   <div className="mb-2">
-                    <label className="form-label">Filière</label>
+                    <label className="form-label">Studiengang</label>
                     <select
                       className="form-select"
                       name="filiereId"
@@ -347,10 +347,10 @@ function StudentsManagement() {
                     className="btn btn-secondary"
                     onClick={() => setShowAdd(false)}
                   >
-                    Annuler
+                    Abbrechen
                   </button>
                   <button type="submit" className="btn btn-success">
-                    Ajouter
+                    Hinzufügen
                   </button>
                 </div>
               </form>

@@ -14,7 +14,7 @@ function ContentCourses({ moduleId }) {
                 <NavBar />
                 <div className="container mt-4">
                     <div className="alert alert-info text-center">
-                        Aucun cours trouvé pour ce module.
+                        Keine Kurse für dieses Modul gefunden.
                     </div>
                 </div>
                 <Footer />
@@ -40,7 +40,7 @@ function ContentCourses({ moduleId }) {
                                 <div className="card-body d-flex flex-column align-items-center justify-content-center">
                                     <h5 className="card-title">{c.title}</h5>
                                     <button className="btn btn-primary mt-2">
-                                    Voir matériel
+                                    Material ansehen
                                     </button>
                                 </div>
                                 </div>

@@ -5,7 +5,7 @@ import Footer from "../../layouts/Footer";
 // Récupère le nom du module par son id
 function getModuleName(modules, moduleId) {
   const module = modules.find((m) => m.id === moduleId);
-  return module ? module.name : "Inconnu";
+  return module ? module.name : "Unbekannt";
 }
 
 function Calendar({ calendrier, modules }) {
@@ -23,7 +23,7 @@ function Calendar({ calendrier, modules }) {
     <div className="content">
       <NavBar />
       <div className="container mt-5">
-        <h3 className="mb-4 text-center">Mon calendrier de la semaine</h3>
+        <h3 className="mb-4 text-center">Mein Wochenplan</h3>
         <div className="row">
           {filteredCalendrier.map((day, idx) => (
             <div className="col-md-4 mb-4" key={idx}>
@@ -34,7 +34,7 @@ function Calendar({ calendrier, modules }) {
                 <ul className="list-group list-group-flush">
                   {day.courses.length === 0 ? (
                     <li className="list-group-item text-center text-muted">
-                      Aucun cours
+                      Keine Kurse
                     </li>
                   ) : (
                     day.courses.map((course, i) => (
@@ -42,8 +42,8 @@ function Calendar({ calendrier, modules }) {
                         <div>
                           <strong>{getModuleName(modules, course.module)}</strong>
                         </div>
-                        <div>Heure : {course.heure}</div>
-                        <div>Salle : {course.salle}</div>
+                        <div>Uhrzeit: {course.heure}</div>
+                        <div>Raum: {course.salle}</div>
                       </li>
                     ))
                   )}
